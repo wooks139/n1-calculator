@@ -222,12 +222,12 @@
     letter-spacing:-0.01em;
   }
   .rate-chip{
-    font-size:13px;
+    font-size:17px;
     font-weight:800;
     color:var(--coral);
     background:var(--coral-soft);
     border-radius:8px;
-    padding:4px 8px;
+    padding:4px 9px;
     font-variant-numeric:tabular-nums;
     white-space:nowrap;
   }
@@ -340,7 +340,7 @@
     const onLight = css.getPropertyValue('--on-fill-light').trim();
 
     list.innerHTML = '';
-    tiers.forEach(({ n, unitPromo, savePerUnit, rate, totalPay }) => {
+    tiers.forEach(({ n, unitPromo, rate, totalPay }) => {
       const t = (rate - MIN_RATE) / (MAX_RATE - MIN_RATE); // 1(1+1) → 0(10+1)
       const stripe = mixHex(border, accent, t);
       const badgeBg = mixHex(surface2, accent, t);
@@ -356,7 +356,7 @@
         <span class="tier-badge">${n}+1</span>
         <span class="unit-price">${won(unitPromo)}원</span>
         <span class="rate-chip">${rate.toFixed(1)}%↓</span>
-        <span class="row-detail">개당 ${won(savePerUnit)}원 절약 · ${n + 1}개 총 ${won(totalPay)}원</span>
+        <span class="row-detail">${n + 1}개 총 ${won(totalPay)}원</span>
       `;
       list.appendChild(row);
     });
