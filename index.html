@@ -1,5 +1,5 @@
 <meta charset="UTF-8">
-<title>N+1 계산기</title>
+<title>N+N 계산기</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -136,6 +136,63 @@
     color:var(--label-2);
   }
 
+  .k-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid var(--separator);
+  }
+  .k-formula{
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    font-variant-numeric:tabular-nums;
+  }
+  .k-field{
+    flex:none;
+    display:flex;
+    align-items:center;
+    gap:1px;
+    background:var(--accent-soft);
+    border-radius:9px;
+    padding:2px;
+  }
+  .k-step{
+    appearance:none;
+    border:none;
+    background:transparent;
+    color:var(--label);
+    font-size:18px;
+    font-weight:700;
+    width:32px;
+    height:32px;
+    border-radius:7px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    line-height:1;
+    font-family:inherit;
+  }
+  .k-step:active{ opacity:0.45; }
+  .k-step:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
+  .k-field input{
+    width:32px;
+    text-align:center;
+    border:none;
+    background:transparent;
+    outline:none;
+    color:var(--label);
+    caret-color:var(--accent);
+    font-family:inherit;
+    font-size:17px;
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+    padding:0;
+  }
+
   .quick-row{
     display:flex;
     gap:8px;
@@ -149,7 +206,7 @@
     padding:11px 8px;
     border-radius:10px;
     background:var(--accent-soft);
-    color:var(--accent);
+    color:var(--label);
     font-family:inherit;
     font-size:15px;
     font-weight:600;
@@ -245,8 +302,8 @@
 
 <div class="screen">
   <div class="large-title">
-    <h1>N+1 계산기</h1>
-    <p>정가를 넣으면 1+1부터 10+1까지 행사가와 할인율을 바로 보여줘요.</p>
+    <h1>N+N 계산기</h1>
+    <p>정가와 덤 개수를 넣으면 구간별 행사가와 할인율을 바로 보여줘요.</p>
   </div>
 
   <div class="group amount-card">
@@ -255,59 +312,84 @@
       <input id="price" type="text" inputmode="numeric" autocomplete="off" value="5,980" aria-label="정가 (원)">
       <span class="amount-unit">원</span>
     </div>
+
+    <div class="k-row">
+      <span class="k-formula">N + <span id="k-formula-value">1</span></span>
+      <div class="k-field">
+        <button type="button" class="k-step" data-dir="-1" aria-label="덤 개수 줄이기">−</button>
+        <input id="k-input" type="text" inputmode="numeric" autocomplete="off" value="1" aria-label="덤 개수">
+        <button type="button" class="k-step" data-dir="1" aria-label="덤 개수 늘리기">+</button>
+      </div>
+    </div>
+
     <div class="quick-row" id="presets"></div>
   </div>
 
-  <p class="footnote">N+1 행사는 항상 &ldquo;1개를 공짜로 받는 것&rdquo;과 같아요 — 개수가 적을수록 할인율이 커져요.</p>
+  <p class="footnote" id="promo-note"></p>
 
-  <div class="section-label">구간별 행사가</div>
+  <div class="section-label" id="section-label"></div>
   <div class="group" id="list"></div>
 
-  <p class="footnote"><code>행사가 = 정가 × N ÷ (N+1)</code><br>매장 정책에 따라 실제 행사가는 다를 수 있어요</p>
+  <p class="footnote"><code id="formula-code"></code><br>매장 정책에 따라 실제 행사가는 다를 수 있어요</p>
 </div>
 
 <script>
   const won = n => n.toLocaleString('ko-KR');
   const priceInput = document.getElementById('price');
+  const kInput = document.getElementById('k-input');
+  const kFormulaValue = document.getElementById('k-formula-value');
+  const kMinusBtn = document.querySelector('.k-step[data-dir="-1"]');
+  const kPlusBtn = document.querySelector('.k-step[data-dir="1"]');
   const list = document.getElementById('list');
   const presets = document.getElementById('presets');
+  const promoNote = document.getElementById('promo-note');
+  const sectionLabel = document.getElementById('section-label');
+  const formulaCode = document.getElementById('formula-code');
+
+  const K_MIN = 1, K_MAX = 20;
 
   const parsePrice = str => {
     const n = parseInt(String(str).replace(/[^0-9]/g, ''), 10);
     return Number.isFinite(n) ? n : 0;
   };
+  const parseK = str => {
+    const n = parseInt(String(str).replace(/[^0-9]/g, ''), 10);
+    if (!Number.isFinite(n)) return K_MIN;
+    return Math.min(K_MAX, Math.max(K_MIN, n));
+  };
 
-  function computeTiers(price){
+  function computeTiers(price, k){
     const tiers = [];
     for (let n = 1; n <= 10; n++){
-      const totalPay = price * n;               // n개 값만 지불
-      const unitPromo = Math.round(totalPay / (n + 1));
-      const rate = 100 / (n + 1);                // 정가와 무관하게 항상 1/(n+1)
-      tiers.push({ n, unitPromo, rate, totalPay });
+      const totalItems = n + k;                  // 총 수령 개수
+      const totalPay = price * n;                // n개 값만 지불
+      const unitPromo = Math.round(totalPay / totalItems);
+      const rate = 100 * k / totalItems;          // 정가와 무관하게 항상 k/(n+k)
+      tiers.push({ n, k, unitPromo, rate, totalPay, totalItems });
     }
     return tiers;
   }
 
-  // 할인율(rate)을 태그 배경의 초록 농도로 매핑 — 1+1이 가장 진하고 10+1로 갈수록 옅어진다.
-  const MIN_RATE = 100 / 11; // 10+1
-  const MAX_RATE = 50;       // 1+1
+  // 할인율(rate)을 태그 배경의 초록 농도로 매핑 — 가장 유리한 구간이 가장 진하다.
   const MIN_ALPHA = 0.08;
   const MAX_ALPHA = 0.32;
 
   function renderList(tiers){
     list.innerHTML = '';
-    tiers.forEach(({ n, unitPromo, rate, totalPay }, i) => {
-      const t = (rate - MIN_RATE) / (MAX_RATE - MIN_RATE); // 1(1+1) → 0(10+1)
+    const rates = tiers.map(t => t.rate);
+    const minRate = Math.min(...rates), maxRate = Math.max(...rates);
+    tiers.forEach(({ n, k, unitPromo, rate, totalPay, totalItems }) => {
+      const t = maxRate === minRate ? 1 : (rate - minRate) / (maxRate - minRate);
       const alpha = MIN_ALPHA + (MAX_ALPHA - MIN_ALPHA) * t;
 
       const row = document.createElement('div');
       row.className = 'row';
       row.style.setProperty('--tag-alpha', alpha.toFixed(3));
       row.innerHTML = `
-        <span class="tag">${n}+1</span>
+        <span class="tag">${n}+${k}</span>
         <span class="price-line">
           <span class="price">${won(unitPromo)}원</span>
-          <span class="total">${n + 1}개 총 ${won(totalPay)}원</span>
+          <span class="total">${totalItems}개 총 ${won(totalPay)}원</span>
         </span>
         <span class="rate">${rate.toFixed(1)}%↓</span>
       `;
@@ -315,10 +397,19 @@
     });
   }
 
+  function renderCopy(k){
+    kFormulaValue.textContent = k;
+    promoNote.innerHTML = `N+${k} 행사는 항상 &ldquo;${k}개를 공짜로 받는 것&rdquo;과 같아요 — 개수가 적을수록 할인율이 커져요.`;
+    sectionLabel.textContent = `N+${k} 구간별 행사가`;
+    formulaCode.textContent = `행사가 = 정가 × N ÷ (N+${k})`;
+  }
+
   function render(){
     const price = parsePrice(priceInput.value);
-    const tiers = computeTiers(price);
+    const k = parseK(kInput.value);
+    const tiers = computeTiers(price, k);
     renderList(tiers);
+    renderCopy(k);
   }
 
   priceInput.addEventListener('focus', () => {
@@ -331,6 +422,21 @@
     render();
   });
   priceInput.addEventListener('input', render);
+
+  kInput.addEventListener('focus', () => { kInput.select(); });
+  kInput.addEventListener('blur', () => {
+    kInput.value = String(parseK(kInput.value));
+    render();
+  });
+  kInput.addEventListener('input', render);
+  kMinusBtn.addEventListener('click', () => {
+    kInput.value = String(Math.max(K_MIN, parseK(kInput.value) - 1));
+    render();
+  });
+  kPlusBtn.addEventListener('click', () => {
+    kInput.value = String(Math.min(K_MAX, parseK(kInput.value) + 1));
+    render();
+  });
 
   [20800, 32900].forEach(p => {
     const b = document.createElement('button');
