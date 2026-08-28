@@ -3,297 +3,267 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#1B6B4A">
+<meta name="theme-color" content="#F2F2F7">
 <style>
   :root{
-    --bg:#FBF7EF;
-    --surface:#FFFFFF;
-    --surface-2:#F3EEE1;
-    --ink:#1E2A22;
-    --ink-muted:#6B7A6F;
-    --border:#E4DECB;
-    --accent:#1B6B4A;
-    --accent-ink:#0F4531;
-    --accent-soft:#E3EEE3;
-    --coral:#C6552F;
-    --coral-soft:#F6E4D9;
-    --on-fill-dark:#12160F;
-    --on-fill-light:#FFFFFF;
-    --shadow: 0 1px 2px rgba(30,42,34,0.06), 0 8px 24px -12px rgba(30,42,34,0.18);
+    --bg:#F2F2F7;
+    --card:#FFFFFF;
+    --label:#000000;
+    --label-2:rgba(60,60,67,0.6);
+    --label-3:rgba(60,60,67,0.35);
+    --separator:rgba(60,60,67,0.29);
+    --accent:#007AFF;
+    --accent-fg:#FFFFFF;
+    --accent-soft:rgba(0,122,255,0.12);
+    --good:#1E7F39;
+    --good-rgb:52,199,89;
+    --shadow: 0 1px 2px rgba(0,0,0,0.04);
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --bg:#12160F;
-      --surface:#1B211A;
-      --surface-2:#232B20;
-      --ink:#EDEAE0;
-      --ink-muted:#95A090;
-      --border:#313A2C;
-      --accent:#5CB584;
-      --accent-ink:#BEEBCF;
-      --accent-soft:#20302A;
-      --coral:#E88A5C;
-      --coral-soft:#332721;
-      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+      --bg:#000000;
+      --card:#1C1C1E;
+      --label:#FFFFFF;
+      --label-2:rgba(235,235,245,0.6);
+      --label-3:rgba(235,235,245,0.3);
+      --separator:rgba(84,84,88,0.65);
+      --accent:#0A84FF;
+      --accent-fg:#FFFFFF;
+      --accent-soft:rgba(10,132,255,0.16);
+      --good:#30D158;
+      --good-rgb:48,209,88;
+      --shadow: 0 1px 2px rgba(0,0,0,0.4);
     }
   }
   :root[data-theme="dark"]{
-    --bg:#12160F;
-    --surface:#1B211A;
-    --surface-2:#232B20;
-    --ink:#EDEAE0;
-    --ink-muted:#95A090;
-    --border:#313A2C;
-    --accent:#5CB584;
-    --accent-ink:#BEEBCF;
-    --accent-soft:#20302A;
-    --coral:#E88A5C;
-    --coral-soft:#332721;
-    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+    --bg:#000000;
+    --card:#1C1C1E;
+    --label:#FFFFFF;
+    --label-2:rgba(235,235,245,0.6);
+    --label-3:rgba(235,235,245,0.3);
+    --separator:rgba(84,84,88,0.65);
+    --accent:#0A84FF;
+    --accent-fg:#FFFFFF;
+    --accent-soft:rgba(10,132,255,0.16);
+    --good:#30D158;
+    --good-rgb:48,209,88;
+    --shadow: 0 1px 2px rgba(0,0,0,0.4);
   }
 
-  *{box-sizing:border-box;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;}
   body{
     background:var(--bg);
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",sans-serif;
+    color:var(--label);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Malgun Gothic","Apple SD Gothic Neo","Segoe UI",sans-serif;
     -webkit-font-smoothing:antialiased;
-    line-height:1.45;
-    padding:20px 16px 48px;
+    line-height:1.35;
   }
 
-  .page{
-    max-width:480px;
+  .screen{
+    max-width:430px;
     margin:0 auto;
-    display:flex;
-    flex-direction:column;
-    gap:20px;
+    padding:8px 16px 40px;
   }
 
-  header.hero{
-    display:flex;
-    flex-direction:column;
-    gap:6px;
-    padding:4px 2px 0;
+  .large-title{
+    padding:20px 4px 4px;
   }
-  h1{
-    margin:0;
-    font-size:26px;
+  .large-title h1{
+    margin:0 0 4px;
+    font-size:32px;
     font-weight:800;
-    letter-spacing:-0.01em;
+    letter-spacing:-0.02em;
     text-wrap:balance;
   }
-  .sub{
+  .large-title p{
     margin:0;
-    font-size:14px;
-    color:var(--ink-muted);
+    font-size:15px;
+    color:var(--label-2);
     text-wrap:balance;
   }
 
-  .card{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:16px;
+  .section-label{
+    margin:22px 4px 8px;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    color:var(--label-2);
+  }
+  .section-label:first-of-type{ margin-top:18px; }
+
+  .group{
+    background:var(--card);
+    border-radius:14px;
     box-shadow:var(--shadow);
+    overflow:hidden;
   }
 
-  .input-card{
-    padding:16px;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-  }
-  .input-card label{
+  /* ── 금액 입력 ─────────────────────────────────────────── */
+  .amount-card{ padding:16px 16px 14px; }
+  .amount-field-label{
     font-size:13px;
-    font-weight:700;
-    color:var(--ink-muted);
+    font-weight:600;
+    color:var(--label-2);
+    margin-bottom:2px;
   }
-  .price-field{
+  .amount-row{
     display:flex;
     align-items:baseline;
-    gap:8px;
-    border:1.5px solid var(--border);
-    border-radius:12px;
-    padding:10px 14px;
-    background:var(--surface-2);
-    transition:border-color .15s ease;
+    gap:6px;
+    padding:6px 0 12px;
+    border-bottom:1px solid var(--separator);
   }
-  .price-field:focus-within{
-    border-color:var(--accent);
-  }
-  .price-field input{
+  .amount-row input{
     flex:1;
     min-width:0;
     border:none;
     background:transparent;
     outline:none;
-    font-size:28px;
-    font-weight:800;
-    color:var(--ink);
-    font-variant-numeric:tabular-nums;
-    -moz-appearance:textfield;
-  }
-  .price-field input::-webkit-outer-spin-button,
-  .price-field input::-webkit-inner-spin-button{
-    -webkit-appearance:none;
-    margin:0;
-  }
-  .price-field .unit{
-    font-size:16px;
+    color:var(--label);
+    caret-color:var(--accent);
+    font-family:inherit;
+    font-size:38px;
     font-weight:700;
-    color:var(--ink-muted);
-  }
-
-  .chips{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-  }
-  .chip{
-    appearance:none;
-    border:1px solid var(--border);
-    background:var(--surface);
-    color:var(--ink);
-    font-size:13px;
-    font-weight:600;
-    padding:7px 12px;
-    border-radius:999px;
-    cursor:pointer;
+    letter-spacing:-0.02em;
     font-variant-numeric:tabular-nums;
+    padding:0;
   }
-  .chip:hover{ border-color:var(--accent); }
-  .chip:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
-
-  .free-note{
-    display:flex;
-    gap:8px;
-    align-items:flex-start;
-    padding:12px 14px;
-    border-radius:12px;
-    background:var(--accent-soft);
-    color:var(--accent-ink);
-    font-size:13px;
+  .amount-unit{
+    font-size:19px;
     font-weight:600;
+    color:var(--label-2);
   }
-  .free-note svg{ flex:none; margin-top:2px; }
 
-  .list{
+  .quick-row{
     display:flex;
-    flex-direction:column;
     gap:8px;
+    margin-top:12px;
   }
-  .tier-row{
-    position:relative;
-    overflow:hidden;
+  .quick-btn{
+    flex:1;
+    appearance:none;
+    border:none;
+    cursor:pointer;
+    padding:11px 8px;
+    border-radius:10px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-family:inherit;
+    font-size:15px;
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+    transition:opacity .1s ease;
+  }
+  .quick-btn:active{ opacity:0.55; }
+  .quick-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+  /* ── 구간 목록 (iOS 그룹 리스트) ───────────────────────── */
+  .row{
     display:grid;
     grid-template-columns:auto 1fr auto;
     align-items:center;
-    column-gap:9px;
-    padding:13px 10px 13px 17px;
-    border-radius:14px;
-    border:1px solid var(--border);
-    background:var(--surface);
+    column-gap:10px;
+    min-height:52px;
+    padding:9px 16px;
+    border-bottom:1px solid var(--separator);
   }
-  .tier-row::before{
-    content:"";
-    position:absolute;
-    left:0;
-    top:0;
-    bottom:0;
-    width:6px;
-    background:var(--stripe);
-  }
-  .tier-badge{
-    font-size:14px;
-    font-weight:800;
+  .row:last-child{ border-bottom:none; }
+
+  .tag{
+    flex:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:38px;
+    padding:4px 7px;
     border-radius:7px;
-    padding:4px 6px;
+    background:rgba(var(--good-rgb), var(--tag-alpha, 0.12));
+    color:var(--label);
+    font-size:13px;
+    font-weight:700;
     font-variant-numeric:tabular-nums;
-    letter-spacing:-0.02em;
-    background:var(--badge-bg);
-    color:var(--badge-text);
+    letter-spacing:-0.01em;
   }
+
   .price-line{
     display:flex;
     align-items:baseline;
     min-width:0;
   }
-  .unit-price{
+  .price{
     flex:none;
-    font-size:22px;
-    font-weight:800;
+    font-size:20px;
+    font-weight:700;
     font-variant-numeric:tabular-nums;
     letter-spacing:-0.01em;
   }
-  .rate-chip{
-    flex:none;
-    font-size:17px;
-    font-weight:800;
-    color:var(--coral);
-    background:var(--coral-soft);
-    border-radius:8px;
-    padding:4px 6px;
-    font-variant-numeric:tabular-nums;
-    white-space:nowrap;
-  }
-  .row-detail{
+  .total{
     flex:1 1 auto;
     min-width:0;
-    margin-left:1.5ch;
-    font-size:12px;
-    color:var(--ink-muted);
+    margin-left:6px;
+    font-size:13px;
+    color:var(--label-2);
     font-variant-numeric:tabular-nums;
     white-space:nowrap;
     overflow:hidden;
     text-overflow:ellipsis;
   }
+  .total::before{
+    content:"· ";
+  }
 
-  footer{
-    padding:12px 4px 0;
-    font-size:12px;
-    color:var(--ink-muted);
+  .rate{
+    flex:none;
+    font-size:16px;
+    font-weight:700;
+    color:var(--good);
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+
+  .footnote{
+    margin:8px 8px 0;
+    font-size:13px;
+    color:var(--label-2);
     text-align:center;
     text-wrap:balance;
+    line-height:1.5;
   }
-  footer code{
-    font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
-    background:var(--surface-2);
-    padding:1px 5px;
-    border-radius:5px;
+  .footnote code{
+    font-family:ui-monospace,"SF Mono",Consolas,monospace;
+    font-size:12px;
   }
 
   @media (max-width:360px){
-    .unit-price{ font-size:19px; }
-    .rate-chip{ font-size:17px; }
-    .row-detail{ margin-left:2ch; }
-    .price-field input{ font-size:24px; }
+    .large-title h1{ font-size:28px; }
+    .amount-row input{ font-size:32px; }
+    .price{ font-size:18px; }
   }
 </style>
 
-<div class="page">
-  <header class="hero">
+<div class="screen">
+  <div class="large-title">
     <h1>N+1 계산기</h1>
-    <p class="sub">정가를 넣으면 1+1부터 10+1까지 행사가와 할인율을 바로 보여줘요.</p>
-  </header>
+    <p>정가를 넣으면 1+1부터 10+1까지 행사가와 할인율을 바로 보여줘요.</p>
+  </div>
 
-  <div class="card input-card">
-    <label for="price">정가</label>
-    <div class="price-field">
+  <div class="group amount-card">
+    <div class="amount-field-label">정가</div>
+    <div class="amount-row">
       <input id="price" type="text" inputmode="numeric" autocomplete="off" value="5,980" aria-label="정가 (원)">
-      <span class="unit">원</span>
+      <span class="amount-unit">원</span>
     </div>
-    <div class="chips" id="presets"></div>
+    <div class="quick-row" id="presets"></div>
   </div>
 
-  <div class="free-note">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.5v4l2.5 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-    <span>N+1 행사는 항상 &ldquo;1개를 공짜로 받는 것&rdquo;과 같아요 &mdash; 그래서 개수가 적을수록 할인율이 커져요. 왼쪽 색이 진할수록 더 유리한 구간이에요.</span>
-  </div>
+  <p class="footnote">N+1 행사는 항상 &ldquo;1개를 공짜로 받는 것&rdquo;과 같아요 — 개수가 적을수록 할인율이 커져요.</p>
 
-  <div class="list" id="list"></div>
+  <div class="section-label">구간별 행사가</div>
+  <div class="group" id="list"></div>
 
-  <footer>계산식 &nbsp;<code>행사가 = 정가 × N ÷ (N+1)</code> &nbsp;·&nbsp; 매장 정책에 따라 실제 행사가는 다를 수 있어요</footer>
+  <p class="footnote"><code>행사가 = 정가 × N ÷ (N+1)</code><br>매장 정책에 따라 실제 행사가는 다를 수 있어요</p>
 </div>
 
 <script>
@@ -312,66 +282,34 @@
     for (let n = 1; n <= 10; n++){
       const totalPay = price * n;               // n개 값만 지불
       const unitPromo = Math.round(totalPay / (n + 1));
-      const savePerUnit = Math.max(price - unitPromo, 0);
       const rate = 100 / (n + 1);                // 정가와 무관하게 항상 1/(n+1)
-      tiers.push({ n, unitPromo, savePerUnit, rate, totalPay });
+      tiers.push({ n, unitPromo, rate, totalPay });
     }
     return tiers;
   }
 
-  // 구간별 할인율(rate)을 하나의 축(accent 색상)으로 매핑해 목록만 보고도
-  // 어느 구간이 유리한지 한눈에 읽히게 한다. (1+1 = 가장 진함 → 10+1 = 가장 옅음)
+  // 할인율(rate)을 태그 배경의 초록 농도로 매핑 — 1+1이 가장 진하고 10+1로 갈수록 옅어진다.
   const MIN_RATE = 100 / 11; // 10+1
   const MAX_RATE = 50;       // 1+1
-
-  const hexToRgb = hex => {
-    const h = hex.trim().replace('#', '');
-    const n = parseInt(h, 16);
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  };
-  const mixHex = (hexA, hexB, t) => {
-    const a = hexToRgb(hexA), b = hexToRgb(hexB);
-    const c = a.map((v, i) => Math.round(v + (b[i] - v) * t));
-    return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
-  };
-  const relLuminance = hex => {
-    const f = c => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
-    const [r, g, b] = hexToRgb(hex).map(f);
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-  const contrastRatio = (hexA, hexB) => {
-    const a = relLuminance(hexA) + 0.05, b = relLuminance(hexB) + 0.05;
-    return a > b ? a / b : b / a;
-  };
+  const MIN_ALPHA = 0.08;
+  const MAX_ALPHA = 0.32;
 
   function renderList(tiers){
-    const css = getComputedStyle(document.documentElement);
-    const border = css.getPropertyValue('--border').trim();
-    const accent = css.getPropertyValue('--accent').trim();
-    const surface2 = css.getPropertyValue('--surface-2').trim();
-    const onDark = css.getPropertyValue('--on-fill-dark').trim();
-    const onLight = css.getPropertyValue('--on-fill-light').trim();
-
     list.innerHTML = '';
-    tiers.forEach(({ n, unitPromo, rate, totalPay }) => {
+    tiers.forEach(({ n, unitPromo, rate, totalPay }, i) => {
       const t = (rate - MIN_RATE) / (MAX_RATE - MIN_RATE); // 1(1+1) → 0(10+1)
-      const stripe = mixHex(border, accent, t);
-      const badgeBg = mixHex(surface2, accent, t);
-      // 두 텍스트 후보 중 이 배경에서 대비가 더 큰 쪽을 고른다 (WCAG 4.5:1 확보).
-      const badgeText = contrastRatio(badgeBg, onDark) >= contrastRatio(badgeBg, onLight) ? onDark : onLight;
+      const alpha = MIN_ALPHA + (MAX_ALPHA - MIN_ALPHA) * t;
 
       const row = document.createElement('div');
-      row.className = 'tier-row';
-      row.style.setProperty('--stripe', stripe);
-      row.style.setProperty('--badge-bg', badgeBg);
-      row.style.setProperty('--badge-text', badgeText);
+      row.className = 'row';
+      row.style.setProperty('--tag-alpha', alpha.toFixed(3));
       row.innerHTML = `
-        <span class="tier-badge">${n}+1</span>
+        <span class="tag">${n}+1</span>
         <span class="price-line">
-          <span class="unit-price">${won(unitPromo)}원</span>
-          <span class="row-detail">${n + 1}개 총 ${won(totalPay)}원</span>
+          <span class="price">${won(unitPromo)}원</span>
+          <span class="total">${n + 1}개 총 ${won(totalPay)}원</span>
         </span>
-        <span class="rate-chip">${rate.toFixed(1)}%↓</span>
+        <span class="rate">${rate.toFixed(1)}%↓</span>
       `;
       list.appendChild(row);
     });
@@ -396,7 +334,7 @@
 
   [20800, 32900].forEach(p => {
     const b = document.createElement('button');
-    b.className = 'chip';
+    b.className = 'quick-btn';
     b.type = 'button';
     b.textContent = won(p) + '원';
     b.addEventListener('click', () => {
@@ -405,10 +343,6 @@
     });
     presets.appendChild(b);
   });
-
-  // 구간별 색은 getComputedStyle로 한 번 계산해 인라인으로 굳히므로,
-  // 시스템 다크모드가 페이지를 연 채로 바뀌면 다시 계산해줘야 한다.
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
 
   render();
 </script>
